@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SundoGo PH — Sakay at Padala | Leah Dev Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; }
+    .app-shell { max-width: 430px; margin: 0 auto; min-height: 100vh; background: #f8fafc; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-sky-700 text-white p-4 rounded-b-3xl shadow-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-wider bg-amber-400 text-blue-950 font-bold px-2 py-0.5 rounded-full">Leah Dev Studio</span>
+          <h1 class="text-2xl font-extrabold tracking-tight mt-1">SundoGo <span class="text-amber-300">PH</span></h1>
+          <p class="text-xs text-blue-100">Ligtas na Sakay • Mabilis na Padala</p>
+        </div>
+        <div class="text-right text-xs bg-white/10 p-2 rounded-xl backdrop-blur">
+          <div class="font-semibold text-amber-300">LTFRB-Ready Model</div>
+          <div class="text-blue-100">80% Driver / 20% App</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 bg-blue-950/60 p-1 rounded-xl mt-4 text-xs font-semibold">
+        <button onclick="switchTab('customer')" id="tab-customer" class="py-2 rounded-lg bg-amber-400 text-blue-950 shadow">Pasahero</button>
+        <button onclick="switchTab('rider')" id="tab-rider" class="py-2 rounded-lg text-white hover:bg-white/10">Driver / Rider</button>
+        <button onclick="switchTab('admin')" id="tab-admin" class="py-2 rounded-lg text-white hover:bg-white/10">Admin Kita</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-4 space-y-4 overflow-y-auto">
+      <section id="view-customer" class="space-y-4">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+          <h2 class="font-bold text-slate-800 text-sm">1. Piliin ang Serbisyo</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="selectService('Parcel Motor', 120)" id="srv-Parcel Motor" class="srv-btn border-2 border-blue-600 bg-blue-50 p-3 rounded-xl text-left">
+              <div class="font-bold text-blue-900">📦 Parcel Motor</div>
+              <div class="text-slate-600 mt-0.5">Padala • ₱120</div>
+            </button>
+            <button onclick="selectService('Motor Taxi', 95)" id="srv-Motor Taxi" class="srv-btn border border-slate-200 p-3 rounded-xl text-left">
+              <div class="font-bold text-slate-800">🏍️ Motor Taxi</div>
+              <div class="text-slate-600 mt-0.5">Sakay • ₱95</div>
+            </button>
+            <button onclick="selectService('4-Wheel Sedan', 240)" id="srv-4-Wheel Sedan" class="srv-btn border border-slate-200 p-3 rounded-xl text-left">
+              <div class="font-bold text-slate-800">🚗 4-Wheel Sedan</div>
+              <div class="text-slate-600 mt-0.5">Sakay • ₱240</div>
+            </button>
+            <button onclick="selectService('L300 Van', 650)" id="srv-L300 Van" class="srv-btn border border-slate-200 p-3 rounded-xl text-left">
+              <div class="font-bold text-slate-800">🚐 L300 Van</div>
+              <div class="text-slate-600 mt-0.5">Cargo/Lipat • ₱650</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
+          <h2 class="font-bold text-slate-800 text-sm">2. Detalye ng Biyahe / Padala</h2>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Pick-up Location</label>
+            <input id="pickup" type="text" value="Nagtahan, Sampaloc, Manila" class="w-full mt-1 p-2.5 text-sm border rounded-xl bg-slate-50" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Drop-off Location</label>
+            <input id="dropoff" type="text" value="Divisoria, Manila" class="w-full mt-1 p-2.5 text-sm border rounded-xl bg-slate-50" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Paraan ng Bayad</label>
+            <select id="payment" class="w-full mt-1 p-2.5 text-sm border rounded-xl bg-slate-50">
+              <option value="Cash">💵 Cash (Bayad sa Driver)</option>
+              <option value="GCash">📱 GCash</option>
+              <option value="Maya">💳 Maya</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between bg-amber-50 border border-amber-200 p-3 rounded-xl">
+            <div>
+              <div class="text-xs text-slate-600">Kabuuang Pasahe / Fee</div>
+              <div id="fare-display" class="text-xl font-extrabold text-blue-900">₱120.00</div>
+            </div>
+            <button onclick="bookNow()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm px-5 py-3 rounded-xl shadow">
+              I-Book Ngayon
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-rider" class="hidden space-y-3">
+        <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-emerald-800">STATUS: ONLINE (Tumatanggap ng Booking)</div>
+            <div class="text-xs text-emerald-700">80% ng pasahe ay diretso sa iyong kita</div>
+          </div>
+          <span class="h-3 w-3 rounded-full bg-emerald-500 animate-ping"></span>
+        </div>
+        <h2 class="font-bold text-slate-800 text-sm">Mga Aktibong Booking (Dispatch Feed)</h2>
+        <div id="rider-feed" class="space-y-2.5"></div>
+      </section>
+
+      <section id="view-admin" class="hidden space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white p-3.5 rounded-2xl border shadow-sm">
+            <div class="text-xs text-slate-500">Kabuuang Gross Booking</div>
+            <div id="stat-gross" class="text-lg font-extrabold text-slate-800 mt-1">₱0.00</div>
+          </div>
+          <div class="bg-blue-900 text-white p-3.5 rounded-2xl shadow-sm">
+            <div class="text-xs text-blue-200">Kita ng App (20% Fee)</div>
+            <div id="stat-comm" class="text-lg font-extrabold text-amber-300 mt-1">₱0.00</div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border shadow-sm space-y-2">
+          <h3 class="font-bold text-sm text-slate-800">Talaan ng Transaksyon (LTFRB Audit Log)</h3>
+          <div id="admin-logs" class="text-xs space-y-2 text-slate-600"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="p-3 text-center text-xs text-slate-500 border-t bg-white">
+      Developed by <strong class="text-blue-900">Leah Dev Studio</strong> • SundoGo PH © 2026
+    </footer>
+  </div>
+
+  <script>
+    let currentService = 'Parcel Motor';
+    let currentFare = 120;
+    let bookings = [
+      { id: 'SG-101', service: 'Motor Taxi', pickup: 'Sampaloc, Manila', dropoff: 'Mendiola, Manila', fare: 95, payment: 'GCash', status: 'Completed' },
+      { id: 'SG-102', service: 'L300 Van', pickup: 'Divisoria, Manila', dropoff: 'Cupang, Muntinlupa', fare: 650, payment: 'Cash', status: 'Pending' }
+    ];
+
+    function switchTab(tab) {
+      ['customer', 'rider', 'admin'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        btn.className = t === tab
+          ? 'py-2 rounded-lg bg-amber-400 text-blue-950 shadow font-bold'
+          : 'py-2 rounded-lg text-white hover:bg-white/10';
+      });
+      renderAll();
+    }
+
+    function selectService(name, fare) {
+      currentService = name;
+      currentFare = fare;
+      document.getElementById('fare-display').textContent = '₱' + fare.toFixed(2);
+      document.querySelectorAll('.srv-btn').forEach(b => {
+        b.className = 'srv-btn border border-slate-200 p-3 rounded-xl text-left';
+      });
+      document.getElementById('srv-' + name).className = 'srv-btn border-2 border-blue-600 bg-blue-50 p-3 rounded-xl text-left';
+    }
+
+    function bookNow() {
+      const pickup = document.getElementById('pickup').value.trim();
+      const dropoff = document.getElementById('dropoff').value.trim();
+      const payment = document.getElementById('payment').value;
+      if (!pickup || !dropoff) return alert('Ilagay ang Pick-up at Drop-off location.');
+
+      bookings.unshift({
+        id: 'SG-' + (100 + bookings.length + 1),
+        service: currentService,
+        pickup, dropoff,
+        fare: currentFare,
+        payment,
+        status: 'Pending'
+      });
+      alert('✅ Naipadala na ang iyong booking (' + currentService + ')! Tingnan sa Rider Dispatch tab.');
+      switchTab('rider');
+    }
+
+    function completeBooking(index) {
+      bookings[index].status = 'Completed';
+      renderAll();
+    }
+
+    function renderAll() {
+      const feed = document.getElementById('rider-feed');
+      feed.innerHTML = bookings.map((b, i) => `
+        <div class="bg-white p-3.5 rounded-2xl border shadow-sm space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-blue-800">${b.id} • ${b.service}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full font-semibold ${b.status === 'Completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${b.status}</span>
+          </div>
+          <div class="text-xs text-slate-600">📍 Mula: <strong>${b.pickup}</strong></div>
+          <div class="text-xs text-slate-600">🏁 Patungo: <strong>${b.dropoff}</strong></div>
+          <div class="flex justify-between items-center pt-2 border-t mt-2">
+            <div class="text-xs">Kita mo (80%): <strong class="text-emerald-700 text-sm">₱${(b.fare * 0.8).toFixed(2)}</strong> <span class="text-slate-400">(${b.payment})</span></div>
+            ${b.status === 'Pending' ? `<button onclick="completeBooking(${i})" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Tapusin Biyahe</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const completed = bookings.filter(b => b.status === 'Completed');
+      const gross = completed.reduce((sum, b) => sum + b.fare, 0);
+      const comm = gross * 0.20;
+      document.getElementById('stat-gross').textContent = '₱' + gross.toFixed(2);
+      document.getElementById('stat-comm').textContent = '₱' + comm.toFixed(2);
+
+      document.getElementById('admin-logs').innerHTML = bookings.map(b => `
+        <div class="flex justify-between border-b pb-1.5">
+          <span><strong>${b.id}</strong> (${b.service} - ${b.status})</span>
+          <span class="font-semibold text-blue-900">Fee: ₱${(b.fare * 0.2).toFixed(2)}</span>
+        </div>
+      `).join('');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
